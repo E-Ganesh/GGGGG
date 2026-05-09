@@ -1,0 +1,28 @@
+{% extends "myapp/base.html" %}
+{% block content %}
+<style>
+  h2 { font-size: 2rem; margin-bottom: .5rem; }
+  .sub { color: #64748b; margin-bottom: 2.5rem; }
+  .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+  .member { background: #fff; border-radius: 12px; padding: 2rem; text-align: center; box-shadow: 0 1px 4px #0001; }
+  .member .avatar { font-size: 3rem; margin-bottom: 1rem; }
+  .member h3 { margin-bottom: .25rem; }
+  .member span { color: #64748b; font-size: .875rem; }
+  .api-note { margin-top: 3rem; background: #f1f5f9; border-radius: 10px; padding: 1.25rem 1.5rem; font-size: .9rem; color: #475569; }
+  .api-note code { background: #e2e8f0; padding: .1em .4em; border-radius: 4px; }
+</style>
+<h2>About Us</h2>
+<p class="sub">Our team — stored in-memory, no database needed.</p>
+<div class="team">
+  {% for member in team %}
+  <div class="member">
+    <div class="avatar">{{ member.emoji }}</div>
+    <h3>{{ member.name }}</h3>
+    <span>{{ member.role }}</span>
+  </div>
+  {% endfor %}
+</div>
+<div class="api-note">
+  💡 This data is also available as JSON at <code>/api/team/</code>
+</div>
+{% endblock %}
